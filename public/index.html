@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="COSTAR의 발주 조회, 최신 메모, 현황 집계와 단계별 보드를 실제 Baserow 화면으로 살펴보세요.">
+  <meta name="theme-color" content="#0d1424">
+  <meta name="referrer" content="no-referrer">
+  <title>COSTAR · 업무를 한눈에, 흐름을 한곳에</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./presentation.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#slide-title">본문으로 이동</a>
+  <div class="ambient" aria-hidden="true"><div class="ambient-orbit"></div><div class="ambient-grid"></div></div>
+  <div class="presentation">
+    <header class="site-header">
+      <a class="brand" href="#intro" aria-label="COSTAR 소개 첫 장"><img src="./assets/mark.svg" width="34" height="34" alt=""><span>COSTAR</span></a>
+      <span class="header-note">CLIENT PRESENTATION <span class="header-divider">/</span> Baserow MVP</span>
+      <div class="header-actions"><button id="fullscreen" class="button button-quiet" aria-label="전체 화면으로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span class="fullscreen-label">전체 화면</span></button><button id="open-contents" class="button button-quiet" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg> 목차 보기</button></div>
+    </header>
+
+    <main id="main">
+      <span id="chapter-number" class="chapter-number" aria-hidden="true">01</span>
+      <article id="slide" aria-labelledby="slide-title" aria-roledescription="슬라이드"></article>
+      <noscript><div class="noscript"><h1>COSTAR 기능 소개</h1><p>슬라이드 탐색을 위해 JavaScript를 켜 주세요. 소개 페이지는 로그인이나 업무 데이터 입력 없이 볼 수 있습니다.</p><img src="./assets/screens/orders.png" alt="COSTAR의 발주번호, 고객사, 수량 목록"></div></noscript>
+    </main>
+
+    <footer class="navigation" aria-label="슬라이드 탐색">
+      <div class="progress-area">
+        <div class="progress-label"><span id="slide-count" aria-live="polite" aria-atomic="true"></span><span id="section-name"></span></div>
+        <div id="progress" class="progress-track" role="progressbar" aria-label="소개 진행" aria-valuemin="1" aria-valuemax="7"><div id="progress-fill"></div></div>
+      </div>
+      <nav class="slide-dots" aria-label="장 바로 선택" id="slide-dots"></nav>
+      <div class="navigation-actions"><button id="previous" class="button button-secondary"><span aria-hidden="true">←</span> 이전</button><button id="next" class="button button-primary">다음 <span aria-hidden="true">→</span></button></div>
+    </footer>
+    <div class="page-footnote"><span>가상 데이터로 구성한 Baserow MVP</span><span class="keyboard-hint">키보드 <kbd>←</kbd> <kbd>→</kbd>로도 넘길 수 있어요</span></div>
+  </div>
+  <p id="presentation-status" class="sr-only" role="status"></p>
+
+  <dialog id="contents-dialog" aria-labelledby="contents-title">
+    <div class="dialog-header"><div><p class="eyebrow">EXPLORE COSTAR</p><h2 id="contents-title">어떤 기능이 궁금하세요?</h2></div><button class="icon-button" data-close="contents-dialog" aria-label="목차 닫기">✕</button></div>
+    <p class="dialog-description">처음부터 읽거나, 궁금한 장으로 바로 이동하세요.</p>
+    <nav id="contents-list" aria-label="소개 목차"></nav>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title">
+    <div class="dialog-header"><div><p class="eyebrow">BASEROW · 실제 화면</p><h2 id="image-title"></h2></div><button class="icon-button" data-close="image-dialog" aria-label="확대 화면 닫기">✕</button></div>
+    <div class="zoom-image"><img id="expanded-image" alt=""></div><p id="image-caption" class="image-caption"></p>
+  </dialog>
+</body>
+</html>

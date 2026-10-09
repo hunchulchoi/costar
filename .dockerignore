@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.swp
+node_modules
+dist
+test-results
+playwright-report
+docs
+tests
+README.md
